@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Приглашение на свадьбу</title>
+    <style>
+        /* Базовые стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #8B7355;
+            --secondary: #D4C5B2;
+            --accent: #A52A2A;
+            --dark: #2C2C2C;
+            --light: #F8F8F8;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Анимации */
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes scaleIn {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Герой секция */
+        .hero {
+            height: 100vh;
+            min-height: 600px;
+            background: linear-gradient(135deg, rgba(43, 43, 43, 0.7) 0%, rgba(139, 115, 85, 0.5) 100%), 
+                        url('1.jpg') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            padding: 0 20px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeInUp 1s ease 0.5s forwards;
+            line-height: 1.2;
+        }
+
+        .names {
+            font-size: clamp(1.8rem, 4vw, 3.5rem);
+            font-weight: 400;
+            margin: 1.5rem 0;
+            position: relative;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeInUp 1s ease 1s forwards;
+            line-height: 1.2;
+        }
+
+        .names::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 2px;
+            background: var(--secondary);
+        }
+
+        .date {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            margin: 1rem 0;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeInUp 1s ease 1.5s forwards;
+        }
+
+        .invitation-text {
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeInUp 1s ease 2s forwards;
+            padding: 0 10px;
+        }
+
+        /* Секция о паре - ИСПРАВЛЕНА для мобильных */
+        .couple-section {
+            padding: 60px 0;
+            background: var(--light);
+        }
+
+        .couple-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        @media (min-width: 768px) {
+            .couple-container {
+                grid-template-columns: 1fr 1fr;
+                gap: 4rem;
+            }
+            
+            .couple-section {
+                padding: 100px 0;
+            }
+        }
+
+        .couple-photo {
+            position: relative;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 1s ease;
+            order: 2;
+        }
+
+        @media (min-width: 768px) {
+            .couple-photo {
+                order: 1;
+            }
+        }
+
+        .couple-photo.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .couple-photo img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        @media (min-width: 768px) {
+            .couple-photo img {
+                height: 500px;
+            }
+        }
+
+        .couple-photo::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            right: 15px;
+            bottom: 15px;
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            z-index: -1;
+            opacity: 0;
+            transition: all 0.6s ease 0.3s;
+        }
+
+        @media (min-width: 768px) {
+            .couple-photo::before {
+                top: -20px;
+                left: -20px;
+                right: 20px;
+                bottom: 20px;
+            }
+        }
+
+        .couple-photo.visible::before {
+            opacity: 1;
+            top: -10px;
+            left: -10px;
+            right: 10px;
+            bottom: 10px;
+        }
+
+        @media (min-width: 768px) {
+            .couple-photo.visible::before {
+                top: -10px;
+                left: -10px;
+                right: 10px;
+                bottom: 10px;
+            }
+        }
+
+        .couple-info {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease;
+            order: 1;
+            text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            .couple-info {
+                transform: translateX(50px);
+                order: 2;
+                text-align: left;
+            }
+        }
+
+        .couple-info.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (min-width: 768px) {
+            .couple-info.visible {
+                transform: translateX(0);
+            }
+        }
+
+        .couple-name {
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .couple-name::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        @media (min-width: 768px) {
+            .couple-name::after {
+                left: 0;
+                transform: none;
+            }
+        }
+
+        .couple-text {
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            color: #666;
+        }
+
+        .signature {
+            font-style: italic;
+            color: var(--primary);
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+        }
+
+        /* Секция деталей */
+        .details-section {
+            padding: 60px 0;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--light) 100%);
+        }
+
+        @media (min-width: 768px) {
+            .details-section {
+                padding: 100px 0;
+            }
+        }
+
+        .details-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            padding: 0 20px;
+        }
+
+        @media (min-width: 768px) {
+            .details-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                gap: 3rem;
+            }
+        }
+
+        .detail-card {
+            background: white;
+            padding: 2rem 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        @media (min-width: 768px) {
+            .detail-card {
+                padding: 3rem 2rem;
+            }
+        }
+
+        .detail-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .detail-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        @media (min-width: 768px) {
+            .detail-icon {
+                font-size: 3rem;
+            }
+        }
+
+        .detail-title {
+            font-size: 1.3rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .detail-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        .detail-text {
+            color: #666;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        @media (min-width: 768px) {
+            .detail-text {
+                font-size: 1rem;
+            }
+        }
+
+        /* Галерея */
+        .gallery-section {
+            padding: 60px 0;
+            background: var(--light);
+        }
+
+        @media (min-width: 768px) {
+            .gallery-section {
+                padding: 100px 0;
+            }
+        }
+
+        .gallery-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            padding: 0 20px;
+        }
+
+        @media (min-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 1.5rem;
+            }
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.6s ease;
+        }
+
+        .gallery-item.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        @media (min-width: 768px) {
+            .gallery-item img {
+                height: 300px;
+            }
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Форма RSVP */
+        .rsvp-section {
+            padding: 60px 0;
+            background: linear-gradient(135deg, var(--dark) 0%, #3a3a3a 100%);
+            color: white;
+        }
+
+        @media (min-width: 768px) {
+            .rsvp-section {
+                padding: 100px 0;
+            }
+        }
+
+        .rsvp-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .rsvp-title {
+            text-align: center;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            margin-bottom: 2rem;
+            color: var(--secondary);
+            line-height: 1.2;
+        }
+
+        .rsvp-form {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease;
+        }
+
+        .rsvp-form.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: all 0.6s ease;
+        }
+
+        @media (min-width: 768px) {
+            .form-group {
+                margin-bottom: 2rem;
+                transform: translateX(-50px);
+            }
+        }
+
+        .form-group.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .form-group:nth-child(2) { transition-delay: 0.1s; }
+        .form-group:nth-child(3) { transition-delay: 0.2s; }
+        .form-group:nth-child(4) { transition-delay: 0.3s; }
+        .form-group:nth-child(5) { transition-delay: 0.4s; }
+        .form-group:nth-child(6) { transition-delay: 0.5s; }
+        .form-group:nth-child(7) { transition-delay: 0.6s; }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--secondary);
+            font-size: 0.95rem;
+        }
+
+        @media (min-width: 768px) {
+            .form-label {
+                font-size: 1rem;
+            }
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 0.9rem;
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            background: rgba(255,255,255,0.05);
+            color: white;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        @media (min-width: 768px) {
+            .form-input, .form-select, .form-textarea {
+                padding: 1rem;
+                font-size: 1rem;
+            }
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255,255,255,0.1);
+        }
+
+        .form-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 14px;
+        }
+
+        @media (min-width: 768px) {
+            .form-select {
+                background-size: 16px;
+            }
+        }
+
+        .form-select option {
+            background: var(--dark);
+            color: white;
+        }
+
+        .submit-btn {
+            background: var(--primary);
+            color: white;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(30px);
+            width: 100%;
+        }
+
+        @media (min-width: 768px) {
+            .submit-btn {
+                width: auto;
+                padding: 1.2rem 3rem;
+                font-size: 1.1rem;
+            }
+        }
+
+        .submit-btn.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .submit-btn:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Футер */
+        .footer {
+            background: var(--dark);
+            color: var(--secondary);
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        .footer-text {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Уведомления */
+        .notification {
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            text-align: center;
+            display: none;
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        @media (min-width: 768px) {
+            .notification {
+                font-size: 1rem;
+            }
+        }
+
+        .notification.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .loading {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Герой секция -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Наша история начинается</h1>
+            <div class="names">Максим & София</div>
+            <div class="date">14 Сентября 2025</div>
+            <p class="invitation-text">Приглашаем вас стать частью самого важного дня в нашей жизни</p>
+        </div>
+    </section>
+
+    <!-- Секция о паре -->
+    <section class="couple-section">
+        <div class="couple-container">
+            <div class="couple-photo">
+                <img src="2.jpg" alt="Максим и София">
+            </div>
+            <div class="couple-info">
+                <h2 class="couple-name">Наша любовь</h2>
+                <p class="couple-text">
+                    Мы встретились в самый неожиданный момент и с тех пор наша жизнь наполнилась светом, 
+                    теплом и бесконечным счастьем. Каждый день вместе - это новое приключение.
+                </p>
+                <p class="couple-text">
+                    Теперь мы готовы сделать следующий шаг и официально связать наши судьбы. 
+                    Мы верим, что настоящая любовь - это когда два сердца бьются в унисон.
+                </p>
+                <p class="signature">С любовью, Максим и София</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция деталей -->
+    <section class="details-section">
+        <div class="details-grid">
+            <div class="detail-card">
+                <div class="detail-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <h3 class="detail-title">Дата и время</h3>
+                <p class="detail-text">
+                    14 Сентября 2025<br>
+                    Сбор гостей: 16:00<br>
+                    Церемония: 17:00
+                </p>
+            </div>
+            
+            <div class="detail-card">
+                <div class="detail-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <h3 class="detail-title">Место проведения</h3>
+                <p class="detail-text">
+                    Ресторан "Сапфир"<br>
+                    г. Москва, ул. Арбат, 25<br>
+                    Вход со стороны сада
+                </p>
+            </div>
+            
+            <div class="detail-card">
+                <div class="detail-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h3 class="detail-title">Дресс-код</h3>
+                <p class="detail-text">
+                    Вечерние наряды<br>
+                    Цветовая палитра: пастельные тона, золото, слоновая кость
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Галерея -->
+    <section class="gallery-section">
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="3.jpg" alt="Момент 1">
+            </div>
+            <div class="gallery-item">
+                <img src="4.jpg" alt="Момент 2">
+            </div>
+            <div class="gallery-item">
+                <img src="5.jpg" alt="Момент 3">
+            </div>
+            <div class="gallery-item">
+                <img src="6.jpg" alt="Момент 4">
+            </div>
+        </div>
+    </section>
+
+    <!-- Форма RSVP -->
+    <section class="rsvp-section">
+        <div class="rsvp-container">
+            <h2 class="rsvp-title">Подтвердите участие</h2>
+            <p style="text-align: center; margin-bottom: 2rem; color: #ccc; font-size: 0.95rem;">
+                Пожалуйста, ответьте до 1 Сентября 2025 года
+            </p>
+            
+            <div id="notification" class="notification"></div>
+            
+            <form class="rsvp-form" id="weddingForm">
+                <div class="form-group">
+                    <label class="form-label">Ваше имя и фамилия *</label>
+                    <input type="text" class="form-input" name="name" required placeholder="Иван Иванов">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Ваш телефон *</label>
+                    <input type="tel" class="form-input" name="phone" required placeholder="+7 (999) 123-45-67">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Количество гостей</label>
+                    <select class="form-select" name="guests">
+                        <option value="1">1</option>
+                        <option value="2" selected>2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Присутствие *</label>
+                    <select class="form-select" name="attendance" required>
+                        <option value="" disabled selected>Выберите вариант</option>
+                        <option value="yes">С радостью приду!</option>
+                        <option value="no">К сожалению, не смогу</option>
+                        <option value="maybe">Пока не уверен(а)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Предпочтения по напиткам</label>
+                    <select class="form-select" name="alcohol">
+                        <option value="" selected>Не важно</option>
+                        <option value="red_wine">Красное вино</option>
+                        <option value="white_wine">Белое вино</option>
+                        <option value="champagne">Шампанское</option>
+                        <option value="non_alcoholic">Безалкогольные</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Особенности питания</label>
+                    <textarea class="form-textarea" name="allergies" rows="3" placeholder="Аллергии, вегетарианское меню и т.д."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Ваши пожелания</label>
+                    <textarea class="form-textarea" name="message" rows="4" placeholder="Поделитесь вашими пожеланиями..."></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    Отправить ответ
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">С любовью, Максим и София</p>
+            <p style="font-size: 0.9rem;">© 2025 Наша свадьба</p>
+        </div>
+    </footer>
+
+    <script>
+        // Конфигурация Telegram бота
+        const TELEGRAM_CONFIG = {
+            BOT_TOKEN: '8243067151:AAF2rmKWaiui3fv-PRoyStX3qJirX6RTfe4',
+            CHAT_ID: '-5024722123'
+        };
+
+        // Класс для анимаций при скролле
+        class ScrollAnimator {
+            constructor() {
+                this.observerOptions = {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -50px 0px'
+                };
+                this.observer = new IntersectionObserver(this.handleIntersect.bind(this), this.observerOptions);
+            }
+
+            handleIntersect(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }
+
+            observeElements() {
+                const elements = [
+                    ...document.querySelectorAll('.couple-photo'),
+                    ...document.querySelectorAll('.couple-info'),
+                    ...document.querySelectorAll('.detail-card'),
+                    ...document.querySelectorAll('.gallery-item'),
+                    ...document.querySelectorAll('.form-group'),
+                    document.querySelector('.rsvp-form'),
+                    document.querySelector('.submit-btn')
+                ];
+
+                elements.forEach(element => {
+                    if (element) this.observer.observe(element);
+                });
+            }
+        }
+
+        // Класс для работы с Telegram
+        class TelegramSender {
+            constructor() {
+                this.token = TELEGRAM_CONFIG.BOT_TOKEN;
+            }
+
+            getChatId() {
+                return TELEGRAM_CONFIG.CHAT_ID;
+            }
+
+            showNotification(message, type = 'success') {
+                const notification = document.getElementById('notification');
+                notification.textContent = message;
+                notification.className = `notification ${type}`;
+                notification.classList.add('show');
+                
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 5000);
+            }
+
+            async sendFormData(formData) {
+                const chatId = this.getChatId();
+                const message = this.formatMessage(formData);
+                
+                try {
+                    const response = await fetch(`https://api.telegram.org/bot${this.token}/sendMessage`, {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({
+                            chat_id: chatId,
+                            text: message,
+                            parse_mode: 'HTML'
+                        })
+                    });
+                    
+                    const result = await response.json();
+                    return result.ok;
+                } catch (error) {
+                    console.error('Ошибка:', error);
+                    return false;
+                }
+            }
+
+            formatMessage(data) {
+                const attendanceText = {
+                    'yes': '✅ С радостью приду!',
+                    'no': '❌ К сожалению, не смогу',
+                    'maybe': '❓ Пока не уверен(а)'
+                }[data.attendance] || data.attendance;
+
+                const alcoholText = {
+                    'red_wine': '🍷 Красное вино',
+                    'white_wine': '🥂 Белое вино', 
+                    'champagne': '🍾 Шампанское',
+                    'non_alcoholic': '🧃 Безалкогольные напитки',
+                    '': 'Не важно'
+                }[data.alcohol] || data.alcohol;
+
+                return `
+<b>💫 НОВЫЙ ОТВЕТ НА ПРИГЛАШЕНИЕ</b>
+
+<b>👤 Гость:</b> ${data.name}
+<b>📞 Телефон:</b> ${data.phone}
+<b>👥 Количество гостей:</b> ${data.guests}
+
+<b>🎯 Присутствие:</b> ${attendanceText}
+<b>🍸 Напитки:</b> ${alcoholText}
+
+<b>🍽️ Особенности питания:</b> ${data.allergies || 'не указано'}
+<b>💌 Пожелания:</b> ${data.message || 'нет'}
+
+<b>📱 Отправлено:</b> ${new Date().toLocaleString('ru-RU')}
+                `.trim();
+            }
+        }
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', () => {
+            // Запуск анимаций
+            const animator = new ScrollAnimator();
+            animator.observeElements();
+
+            // Настройка формы
+            const telegramSender = new TelegramSender();
+            const form = document.getElementById('weddingForm');
+            const submitBtn = document.getElementById('submitBtn');
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                const originalText = submitBtn.textContent;
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Отправка...';
+                
+                telegramSender.showNotification('Отправляем ваш ответ...', 'loading');
+                
+                try {
+                    const formData = new FormData(form);
+                    const data = {
+                        name: formData.get('name'),
+                        phone: formData.get('phone'),
+                        guests: formData.get('guests'),
+                        attendance: formData.get('attendance'),
+                        alcohol: formData.get('alcohol'),
+                        allergies: formData.get('allergies'),
+                        message: formData.get('message')
+                    };
+                    
+                    const success = await telegramSender.sendFormData(data);
+                    
+                    if (success) {
+                        telegramSender.showNotification('Благодарим за ответ! Ждём вас на нашей свадьбе!', 'success');
+                        form.reset();
+                    } else {
+                        telegramSender.showNotification('Ошибка отправки. Пожалуйста, попробуйте ещё раз.', 'error');
+                    }
+                } catch (error) {
+                    telegramSender.showNotification('Произошла ошибка. Свяжитесь с нами напрямую.', 'error');
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = originalText;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
